@@ -56,6 +56,7 @@ function upsertLog(incoming) {
     const stored = {
       ...incoming,
       id,
+      syncStatus: 'synced',
       receivedAt: new Date().toISOString(),
       syncCount: 1,
     };
@@ -75,6 +76,7 @@ function upsertLog(incoming) {
       ...existing,
       ...incoming,
       id,
+      syncStatus: 'synced',
       receivedAt: existing.receivedAt,
       lastUpdatedReceivedAt: new Date().toISOString(),
       syncCount: (existing.syncCount || 1) + 1,

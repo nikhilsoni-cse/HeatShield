@@ -100,9 +100,13 @@ function HeatShieldShell({
     return () => window.clearInterval(id);
   }, []);
 
-  // Update <html lang="..."> when switching language
+  // Update <html lang="..."> and <title> when switching language
   useEffect(() => {
     document.documentElement.lang = lang;
+    document.title =
+      lang === 'hi'
+        ? 'HeatShield — गर्मी से सुरक्षा'
+        : 'HeatShield — Heat Alerts & Break Log';
   }, [lang]);
 
   const displayedWeather = settings.simulateRedAlert
